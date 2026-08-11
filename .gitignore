@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Credentials
+.env
+
+# Indsamlede data — indeholder persondata og må ikke i git.
+data/
+*.csv
+*.kilder.txt
+*.jsonl
+!tests/fixtures/*.json

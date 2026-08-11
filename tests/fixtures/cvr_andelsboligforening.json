@@ -1,0 +1,106 @@
+{
+  "Vrvirksomhed": {
+    "cvrNummer": 12345678,
+    "reklamebeskyttet": false,
+    "virksomhedMetadata": {
+      "nyesteNavn": {
+        "navn": "Andelsboligforeningen Solgården",
+        "periode": { "gyldigFra": "1998-04-01", "gyldigTil": null }
+      },
+      "nyesteHovedbranche": {
+        "branchekode": "682020",
+        "branchetekst": "Private andelsboligforeninger"
+      },
+      "nyesteVirksomhedsform": {
+        "virksomhedsformkode": 150,
+        "langBeskrivelse": "Andelsselskab (-forening)",
+        "periode": { "gyldigFra": "1998-04-01", "gyldigTil": null }
+      },
+      "nyesteBeliggenhedsadresse": {
+        "vejnavn": "Solgårdsvej",
+        "husnummerFra": 12,
+        "bogstavFra": null,
+        "etage": null,
+        "sidedoer": null,
+        "postnummer": 2300,
+        "postdistrikt": "København S",
+        "kommune": { "kommuneKode": 101, "kommuneNavn": "København" }
+      },
+      "sammensatStatus": "NORMAL"
+    },
+    "livsforloeb": [
+      { "periode": { "gyldigFra": "1998-04-01", "gyldigTil": null } }
+    ],
+    "elektroniskPost": [
+      {
+        "kontaktoplysning": "gammel-formand@hotmail.com",
+        "periode": { "gyldigFra": "2010-01-01", "gyldigTil": "2019-06-30" }
+      },
+      {
+        "kontaktoplysning": "bestyrelsen@ab-solgaarden.dk",
+        "periode": { "gyldigFra": "2019-07-01", "gyldigTil": null }
+      }
+    ],
+    "telefonNummer": [
+      {
+        "kontaktoplysning": "33445566",
+        "periode": { "gyldigFra": "2019-07-01", "gyldigTil": null }
+      }
+    ],
+    "hjemmeside": [],
+    "deltagerRelation": [
+      {
+        "deltager": {
+          "enhedsNummer": 4000000001,
+          "navne": [{ "navn": "Peter Hansen" }]
+        },
+        "organisationer": [
+          {
+            "hovedtype": "LEDELSESORGAN",
+            "medlemsData": [
+              {
+                "attributter": [
+                  {
+                    "type": "FUNKTION",
+                    "vaerdier": [
+                      {
+                        "vaerdi": "FORMAND",
+                        "periode": { "gyldigFra": "2021-03-15", "gyldigTil": null }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "deltager": {
+          "enhedsNummer": 4000000002,
+          "navne": [{ "navn": "Mette Jensen" }]
+        },
+        "organisationer": [
+          {
+            "hovedtype": "LEDELSESORGAN",
+            "medlemsData": [
+              {
+                "attributter": [
+                  {
+                    "type": "FUNKTION",
+                    "vaerdier": [
+                      {
+                        "vaerdi": "BESTYRELSESMEDLEM",
+                        "periode": { "gyldigFra": "2018-03-20", "gyldigTil": "2021-03-15" }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+"""Konnektorer til eksterne datakilder."""
