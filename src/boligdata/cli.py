@@ -15,6 +15,7 @@ import argparse
 import csv
 import json
 import logging
+import re
 import sys
 from pathlib import Path
 
@@ -51,6 +52,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--data", type=Path, default=Path("data"), help="arbejdsmappe")
     under = p.add_subparsers(dest="kommando", required=True)
 
+    i = under.add_parser("init-db", help="opret skema i databasen")
+    i.add_argument("--skema", type=Path, default=Path("schema/schema.sql"))
+    i.add_argument("--dry-run", action="store_true", help="vis SQL uden at køre den")
+
     s = under.add_parser("seed-cvr", help="hent foreninger fra CVR")
     s.add_argument("--branche", action="append", default=None)
     s.add_argument("--navnesoegning", action="store_true", help="fang fejlkodede foreninger")
@@ -79,6 +84,8 @@ def main(argv: list[str] | None = None) -> int:
     args.data.mkdir(parents=True, exist_ok=True)
 
     match args.kommando:
+        case "init-db":
+            return _init_db(cfg, args)
         case "seed-cvr":
             return _seed_cvr(cfg, args)
         case "enrich-ejendom":
@@ -95,6 +102,44 @@ def main(argv: list[str] | None = None) -> int:
 
 
 # --------------------------------------------------------------------- trin
+
+
+def _init_db(cfg: Config, args: argparse.Namespace) -> int:
+    """Opret skemaet i databasen. Idempotent — kan køres igen uden skade.
+
+    Forbind som ejer/service role, ikke som en klientrolle: skemaet slår RLS
+    til på alle tabeller, og pipelinen skal kunne skrive uden om det.
+    """
+    sti: Path = args.skema
+    if not sti.exists():
+        log.error("skemafil ikke fundet: %s", sti)
+        return 1
+
+    sql = sti.read_text(encoding="utf-8")
+
+    if args.dry_run:
+        print(sql)
+        return 0
+
+    try:
+        import psycopg
+    except ImportError:
+        log.error("psycopg mangler — kør: pip install -e '.[dev]'")
+        return 1
+
+    # Skjul adgangskoden i loggen.
+    sikker_url = re.sub(r"://[^:]+:[^@]+@", "://***:***@", cfg.database_url)
+    log.info("kører %s mod %s", sti, sikker_url)
+
+    try:
+        with psycopg.connect(cfg.database_url, autocommit=True) as forbindelse:
+            forbindelse.execute(sql)
+    except psycopg.Error as fejl:
+        log.error("skemaoprettelse fejlede: %s", fejl)
+        return 1
+
+    log.info("skema oprettet")
+    return 0
 
 
 def _seed_cvr(cfg: Config, args: argparse.Namespace) -> int:

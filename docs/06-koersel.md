@@ -13,6 +13,10 @@
 ## Kørselsplan
 
 ```bash
+# Fase 0 — database (idempotent, kan køres igen)
+boligdata init-db                 # bruger DATABASE_URL
+boligdata init-db --dry-run       # udskriv SQL i stedet, til Supabases SQL Editor
+
 # Fase 1 — universet (kør én gang, derefter ugentligt delta)
 boligdata seed-cvr --branche 682020 --branche 682010
 boligdata seed-cvr --branche 682030 --navnesoegning   # ejerforeninger + fejlkodede
@@ -74,8 +78,9 @@ systematiske fejl der ikke udløser en alarm.
 
 Ærlig status, så ingen bygger et salg oven på noget der ikke findes:
 
-- ❌ Ingen Postgres-indlæsning — trinnene skriver JSONL. `schema/schema.sql`
-  findes, men `boligdata init-db` er ikke implementeret.
+- ❌ Ingen Postgres-**indlæsning** — trinnene skriver stadig JSONL.
+  `boligdata init-db` opretter skemaet, men der er endnu ingen kode der
+  skriver pipelinens output ind i tabellerne.
 - ❌ Intet raw-lag i database (kun filer)
 - ❌ EMO-integration (energimærkedata) — kilden er kortlagt, koden mangler
 - ❌ GeoDanmark/DHM — præcist tagareal, fortovslængde, NDVI-grønt areal

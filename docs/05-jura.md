@@ -165,7 +165,35 @@ lægge en frivilligdrevet side ned. Vær langsom.
 
 ---
 
-## 6. Tjekliste før første salg
+## 6. Databasen (Supabase)
+
+Sikkerhedsmodellen er implementeret i `schema/schema.sql` og verificeret mod
+Postgres 16:
+
+1. **Alt ligger i skemaet `boligdata`**, som ikke er eksponeret via Supabases
+   Data API. `USAGE` er eksplicit tilbagekaldt fra `anon` og `authenticated`.
+   Uden adgang til skemaet kan klientrollerne ikke nå nogen tabel — det er den
+   primære spærring, og den er testet: `anon` får `permission denied for
+   schema boligdata` på både `kontakt`, `forening` og eksportviewet.
+2. **RLS er slået til på alle 13 tabeller uden permissive policies** som
+   forsvar i dybden. Bliver skemaet ved en fejl eksponeret, ser klientrollerne
+   nul rækker. `FORCE ROW LEVEL SECURITY` bruges bevidst ikke — ejerrollen
+   skal kunne skrive.
+3. **Et view forbigår RLS som standard.** Skal eksportviewet en dag eksponeres
+   til en browser, skal det oprettes med `security_invoker = true`, ellers
+   læser det gennem RLS på de underliggende tabeller. Fremgangsmåden ligger
+   udkommenteret nederst i `schema/schema.sql`.
+
+**Vælg EU-region** (`eu-central-1`) ved oprettelse af projektet, ikke den
+generelle "Europe"-gruppe, og **underskriv Supabases DPA** — en
+databehandleraftale er et krav efter art. 28, når en tredjepart behandler
+persondata på dine vegne.
+
+Bemærk at Supabase er amerikansk inkorporeret. Data i Frankfurt kan stadig
+rammes af en amerikansk retskendelse under CLOUD Act. Det er formentlig
+acceptabelt for dette projekt, men bør være et bevidst valg.
+
+## 7. Tjekliste før første salg
 
 - [ ] Advokatgennemgang af forretningsmodellen
 - [ ] Fortegnelse over behandlingsaktiviteter (art. 30)
@@ -179,3 +207,5 @@ lægge en frivilligdrevet side ned. Vær langsom.
 - [ ] Standardkontrakt til købere med videreførte forpligtelser
 - [ ] EMO- og LBF-licenser afklaret skriftligt
 - [ ] Opt-out-mekanisme for foreninger live
+- [ ] Supabase-projekt i EU-region, DPA underskrevet
+- [ ] Verificér efter deployment at `anon` ikke kan nå skemaet `boligdata`
